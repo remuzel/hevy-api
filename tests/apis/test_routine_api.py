@@ -261,7 +261,7 @@ class TestRoutineAPI:
         assert call_args[1]["method"] == "POST"
         assert call_args[1]["url"] == "https://api.hevyapp.com/v1/routines"
         assert call_args[1]["json"] is not None
-        assert call_args[1]["json"]["title"] == "Upper Body Routine"
+        assert call_args[1]["json"]["routine"]["title"] == "Upper Body Routine"
 
     @patch("requests.Session.request")
     def test_create_routine_validation_error(
@@ -405,13 +405,13 @@ class TestRoutineAPI:
         post_request = PostRoutineRequest(sample_routine)
         assert post_request.get_endpoint() == "/v1/routines"
         assert post_request.get_method() == "POST"
-        assert post_request.get_body() == sample_routine.model_dump()
+        assert post_request.get_body() == sample_routine.to_request()
 
         # Test PutRoutineRequest
         put_request = PutRoutineRequest("routine-123", sample_routine)
         assert put_request.get_endpoint() == "/v1/routines/routine-123"
         assert put_request.get_method() == "PUT"
-        assert put_request.get_body() == sample_routine.model_dump()
+        assert put_request.get_body() == sample_routine.to_request()
 
     # Edge cases and boundary tests
     @patch("requests.Session.request")
