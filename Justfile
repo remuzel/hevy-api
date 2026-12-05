@@ -23,15 +23,10 @@ test:
     uv run pytest tests/ -v --cov=src/hevy_api --cov-report=term-missing --cov-report=html
     @echo "✅ Tests complete!"
 
-# Test MCP server with inspector
-test-api:
-    @echo "🔍 Testing MCP server with inspector..."
-    npx @modelcontextprotocol/inspector uv run hevy-api
-
-# Run the MCP server directly
+# Run the example
 run:
-    @echo "🚀 Running MCP server..."
-    uv run hevy-api
+    @echo "🚀 Running example..."
+    uv run main.py
 
 # Clean up generated files
 clean:

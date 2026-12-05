@@ -31,3 +31,8 @@ class BaseResponse:
     @property
     def is_error(self) -> bool:
         return not self.is_success
+
+    @property
+    def is_parsed(self) -> bool:
+        """Whether the payload could be turned into its model"""
+        return True

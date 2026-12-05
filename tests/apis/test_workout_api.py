@@ -270,7 +270,7 @@ class TestWorkoutAPI:
         assert call_args[1]["method"] == "POST"
         assert call_args[1]["url"] == "https://api.hevyapp.com/v1/workouts"
         assert call_args[1]["json"] is not None
-        assert call_args[1]["json"]["title"] == "Push Day"
+        assert call_args[1]["json"]["workout"]["title"] == "Push Day"
 
     @patch("requests.Session.request")
     def test_create_workout_validation_error(
@@ -383,10 +383,10 @@ class TestWorkoutAPI:
         post_request = PostWorkoutRequest(sample_workout)
         assert post_request.get_endpoint() == "/v1/workouts"
         assert post_request.get_method() == "POST"
-        assert post_request.get_body() == sample_workout.model_dump()
+        assert post_request.get_body() == sample_workout.to_request()
 
         # Test PutWorkoutRequest
         put_request = PutWorkoutRequest("workout-123", sample_workout)
         assert put_request.get_endpoint() == "/v1/workouts/workout-123"
         assert put_request.get_method() == "PUT"
-        assert put_request.get_body() == sample_workout.model_dump()
+        assert put_request.get_body() == sample_workout.to_request()

@@ -1,5 +1,5 @@
 # Hevy API
-This Python module is a lightweight wrapper around the [Hevy API](https://api.hevyapp.com/docs). From their website:
+This Python module is a lightweight wrapper around the [Hevy API](https://developers.hevy.com/docs). From their website:
 >   Welcome to Hevy's public API! We're just starting to roll this out and depending on your feedback, we'll be adding more features and endpoints. Also, we make no guarantees that we won't completely change the structure or abandon the project entirely so use it at your own risk.
 
 That being said, please [open an issue](https://github.com/remuzel/hevy-api/issues/new) if you see any feature drifts between this and the official docs.
@@ -19,7 +19,7 @@ uv sync --dev && uv pip install -e .
 
 ### For use
 ```bash
-uv add git+https://github.com/remuzel/polarsteps-api.git
+uv add git+https://github.com/remuzel/hevy-api.git
 ```
 
 ### API Key
@@ -40,7 +40,7 @@ from hevy_api.models.model import Workout
 client = HevyClient()
 
 # Example Workout
-last_workout: Workout | None = (client.get_workouts().workouts or [None])[-1]
+last_workout: Workout | None = (client.get_workouts().workouts or [None])[0]
 if last_workout is None:
     exit("Could not find workouts.")
 print(last_workout.summary)

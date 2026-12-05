@@ -10,12 +10,13 @@ def main():
     print("Hello from hevy-api!")
     client = HevyClient()
 
-    n_workouts: WorkoutCount | None = client.get_workout_count().workout_count
+    response = client.get_workout_count()
+    n_workouts: WorkoutCount | None = response.workout_count
     if n_workouts is None:
-        exit("Could not find workouts...")
+        exit(f"Could not load workouts (HTTP {response.status_code}): {response.data}")
     print(n_workouts.model_dump(exclude_none=True, exclude_unset=True))
 
-    last_workout: Workout | None = (client.get_workouts().workouts or [None])[-1]
+    last_workout: Workout | None = (client.get_workouts().workouts or [None])[0]
     if last_workout is None:
         exit("Could not find workouts.")
     print(last_workout.summary)
